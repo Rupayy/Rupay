@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#07111f">
 <title>Rupay Trading</title>
 
@@ -65,7 +65,7 @@ box-shadow:var(--shadow)
 .section-head h2{font-size:19px}
 .section-head span{color:var(--muted);font-size:12px}
 
-/* PROGRESS 100% */
+/* DYNAMIC PROGRESS */
 .level-card{
 padding:23px;background:var(--card);
 border:1px solid rgba(38,217,138,.25);
@@ -77,13 +77,9 @@ box-shadow:0 15px 40px rgba(0,0,0,.16)
 .progress-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:12}
 .progress-value{
 fill:none;stroke:url(#progressGradient);stroke-width:12;
-stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:0;
+stroke-linecap:round;
 filter:drop-shadow(0 0 7px rgba(38,217,138,.4));
-animation:completeProgress 2s cubic-bezier(.2,.8,.2,1) both
-}
-@keyframes completeProgress{
-from{stroke-dashoffset:220}
-to{stroke-dashoffset:0}
+transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)
 }
 .progress-center{
 position:absolute;inset:0;display:flex;flex-direction:column;
@@ -101,11 +97,15 @@ font-size:11px;font-weight:900
 }
 .level-bar{margin-top:18px;height:9px;background:rgba(255,255,255,.07);border-radius:20px;overflow:hidden}
 .level-bar span{
-display:block;width:100%;height:100%;
+display:block;width:50%;height:100%;
 background:linear-gradient(90deg,#16bd83,#49e7ff);
-border-radius:20px;box-shadow:0 0 15px rgba(38,217,138,.35)
+border-radius:20px;box-shadow:0 0 15px rgba(38,217,138,.35);
+transition:width 1.2s cubic-bezier(.2,.8,.2,1)
 }
 .progress-info{display:flex;justify-content:space-between;margin-top:9px;color:var(--muted);font-size:10px}
+.progress-controls{display:flex;justify-content:center;gap:9px;margin-top:16px;flex-wrap:wrap}
+.progress-controls button{padding:10px 15px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:white;font-size:11px;font-weight:800;cursor:pointer}
+.progress-controls .complete-btn{background:linear-gradient(135deg,#13b982,#35d9ac);color:#052318;border:0}
 
 /* TRADING TABLE */
 .table-card{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
@@ -116,7 +116,6 @@ border-radius:20px;box-shadow:0 0 15px rgba(38,217,138,.35)
 .trade-table td:first-child{font-size:18px;font-weight:900;color:#fff;white-space:nowrap}
 .trade-table td.profit{font-size:19px;font-weight:950;color:var(--green);white-space:nowrap}
 .invest-btn{border:0;padding:9px 12px;border-radius:10px;background:linear-gradient(135deg,#138fff,#35c8ff);color:white;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
-.offer:after{content:"OFFER";position:absolute;right:5px;top:2px;font-size:6px;color:#07111f;background:var(--gold);padding:2px 4px;border-radius:4px;font-weight:900}
 .coming{text-align:center;padding:13px;color:#6f849c;font-size:11px}
 
 /* CHART */
@@ -277,7 +276,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 
 <main class="app">
 
-<!-- HOME -->
 <section id="home" class="page active">
 
 <div class="welcome">
@@ -285,7 +283,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 <h1>Rupay Trading</h1>
 </div>
 
-<!-- CRICKET -->
 <div class="cricket-card" onclick="openCricketBet()">
 <div class="cricket-top">
 <div class="cricket-label">🏏 CRICKET ARENA</div>
@@ -310,7 +307,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </div>
 
-<!-- BALANCE -->
 <div class="balance-card">
 <div class="balance-label">TOTAL BALANCE</div>
 <div class="balance">₹8,870<span> NPR</span></div>
@@ -321,14 +317,13 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </div>
 
-<!-- EARNINGS -->
 <div class="stats">
 <div class="stat"><div class="stat-title">Today Earning</div><div class="stat-value green">₹1,180</div></div>
 <div class="stat"><div class="stat-title">Weekly Earning</div><div class="stat-value">₹500</div></div>
 <div class="stat"><div class="stat-title">Monthly Earning</div><div class="stat-value">₹120</div></div>
 </div>
 
-<!-- 100% INVESTMENT PROGRESS -->
+<!-- INVESTMENT PROGRESS -->
 <div class="section">
 <div class="section-head">
 <h2>Investment Progress</h2>
@@ -346,30 +341,36 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </linearGradient>
 </defs>
 <circle class="progress-bg" cx="85" cy="85" r="70"></circle>
-<circle class="progress-value" cx="85" cy="85" r="70"></circle>
+<circle id="progressCircle" class="progress-value" cx="85" cy="85" r="70"></circle>
 </svg>
 <div class="progress-center">
-100%
-<small>COMPLETED</small>
+<span id="progressNumber">50%</span>
+<small id="progressLabel">IN PROGRESS</small>
 </div>
 </div>
 
-<h3>🎉 Investment Completed!</h3>
-<p>Congratulations! Your Level 1 investment progress has reached 100%. You have completed this progress milestone.</p>
+<h3 id="progressTitle">🚀 Investment In Progress</h3>
+<p id="progressDescription">Your Level 1 investment progress is currently 50%. Continue until you reach the 100% milestone.</p>
 
-<div class="level-status">✓ LEVEL 1 COMPLETED</div>
+<div class="level-status" id="progressStatus">● LEVEL 1 IN PROGRESS</div>
 
-<div class="level-bar"><span></span></div>
+<div class="level-bar">
+<span id="progressBar"></span>
+</div>
 
 <div class="progress-info">
-<span>Progress: 100%</span>
-<span>100% Complete</span>
+<span id="progressLeft">Progress: 50%</span>
+<span id="progressRight">50% Remaining</span>
+</div>
+
+<div class="progress-controls">
+<button class="complete-btn" onclick="completeProgress()">Complete Progress →</button>
+<button onclick="resetProgress()">↻ Reset to 50%</button>
 </div>
 
 </div>
 </div>
 
-<!-- TRADING LIST -->
 <div class="section" id="tradingSection">
 <div class="section-head">
 <h2>Trading List</h2><span>Available Plans</span>
@@ -390,9 +391,8 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </div>
 
-<!-- CHART -->
 <div class="section">
-<div class="section-head"><h2>Trading Market</h2><span>Live-style demo</span></div>
+<div class="section-head"><h2>Trading Market</h2><span>Simulated demo</span></div>
 <div class="chart-card">
 <div class="chart-head">
 <div class="coin">
@@ -421,7 +421,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </div>
 
-<!-- REFERRAL -->
 <div class="section">
 <div class="ref-card">
 <h3>Earn By Referral</h3>
@@ -438,7 +437,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </div>
 
-<!-- LEVEL 2 -->
 <div class="section">
 <div class="lock-card">
 <div class="lock-icon">🔒</div>
@@ -450,7 +448,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="page">
 <div class="welcome"><small>Account</small><h1>Profile</h1></div>
 <div class="lock-card">
@@ -461,7 +458,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </section>
 
-<!-- GAME -->
 <section id="game" class="page">
 <div class="welcome"><small>Entertainment</small><h1>Games</h1></div>
 <div class="game-card" onclick="openTeenPatti()">
@@ -480,7 +476,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </section>
 
-<!-- OFFERS -->
 <section id="offer" class="page">
 <div class="welcome"><small>Rewards</small><h1>Free Offers</h1></div>
 <div class="lock-card">
@@ -491,7 +486,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 </div>
 </section>
 
-<!-- TRADING -->
 <section id="trading" class="page">
 <div class="welcome"><small>Markets</small><h1>Trading</h1></div>
 <div class="section">
@@ -514,7 +508,6 @@ box-shadow:0 20px 50px rgba(0,0,0,.45)
 
 </main>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
 <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span class="nav-icon">⌂</span>Home</button>
 <button class="nav-btn" data-page="game" onclick="showPage('game')"><span class="nav-icon">🎮</span>Game</button>
@@ -570,6 +563,97 @@ localStorage.setItem("rupay_selected_investment",amount);
 window.location.href="invest.html";
 }
 
+/* DYNAMIC PROGRESS: 50% TO 100% */
+const CIRCUMFERENCE=2*Math.PI*70;
+const progressCircle=document.getElementById("progressCircle");
+const progressNumber=document.getElementById("progressNumber");
+const progressLabel=document.getElementById("progressLabel");
+const progressTitle=document.getElementById("progressTitle");
+const progressDescription=document.getElementById("progressDescription");
+const progressStatus=document.getElementById("progressStatus");
+const progressBar=document.getElementById("progressBar");
+const progressLeft=document.getElementById("progressLeft");
+const progressRight=document.getElementById("progressRight");
+
+progressCircle.style.strokeDasharray=CIRCUMFERENCE;
+
+let currentProgress=50;
+let animationFrame=null;
+
+function updateProgress(value){
+currentProgress=Math.max(50,Math.min(100,Number(value)||50));
+
+const offset=CIRCUMFERENCE-(currentProgress/100)*CIRCUMFERENCE;
+progressCircle.style.strokeDashoffset=offset;
+
+progressNumber.textContent=Math.round(currentProgress)+"%";
+progressBar.style.width=currentProgress+"%";
+progressLeft.textContent="Progress: "+Math.round(currentProgress)+"%";
+progressRight.textContent=Math.round(100-currentProgress)+"% Remaining";
+
+if(currentProgress>=100){
+progressLabel.textContent="COMPLETED";
+progressTitle.textContent="🎉 Investment Completed!";
+progressDescription.textContent="Congratulations! Your Level 1 progress has reached 100%. This is a completed progress milestone.";
+progressStatus.textContent="✓ LEVEL 1 COMPLETED";
+progressStatus.style.color="#26d98a";
+progressStatus.style.background="rgba(38,217,138,.10)";
+}else{
+progressLabel.textContent="IN PROGRESS";
+progressTitle.textContent="🚀 Investment In Progress";
+progressDescription.textContent="Your Level 1 progress is "+Math.round(currentProgress)+"%. Continue until you reach the 100% milestone.";
+progressStatus.textContent="● LEVEL 1 IN PROGRESS";
+progressStatus.style.color="#48e4ff";
+progressStatus.style.background="rgba(54,210,255,.09)";
+}
+}
+
+function animateProgress(from,to,duration=1400){
+if(animationFrame)cancelAnimationFrame(animationFrame);
+
+const start=performance.now();
+
+function animate(now){
+const elapsed=now-start;
+const t=Math.min(elapsed/duration,1);
+const eased=1-Math.pow(1-t,3);
+const value=from+(to-from)*eased;
+
+updateProgress(value);
+
+if(t<1){
+animationFrame=requestAnimationFrame(animate);
+}else{
+animationFrame=null;
+updateProgress(to);
+localStorage.setItem("rupay_progress",to);
+if(to===100)showToast("🎉 Progress completed 100%!");
+}
+}
+animationFrame=requestAnimationFrame(animate);
+}
+
+function completeProgress(){
+if(currentProgress>=100){
+showToast("Progress is already 100%");
+return;
+}
+animateProgress(currentProgress,100);
+}
+
+function resetProgress(){
+if(animationFrame)cancelAnimationFrame(animationFrame);
+animationFrame=null;
+localStorage.setItem("rupay_progress","50");
+animateProgress(currentProgress,50,600);
+showToast("Progress reset to 50%");
+}
+
+/* RESTORE SAVED PROGRESS */
+const savedProgress=localStorage.getItem("rupay_progress");
+const initialProgress=savedProgress===null?50:Number(savedProgress);
+updateProgress(initialProgress);
+
 /* REFERRAL */
 function copyReferral(){
 const input=document.getElementById("refLink");
@@ -581,8 +665,12 @@ navigator.clipboard.writeText(input.value).then(
 }
 function fallbackCopy(input){
 input.select();
+try{
 document.execCommand("copy");
 showToast("Referral link copied");
+}catch(e){
+showToast("Unable to copy link");
+}
 }
 function shareWhatsApp(){
 const link=document.getElementById("refLink").value;
@@ -595,11 +683,15 @@ window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(l
 async function nativeShare(){
 const link=document.getElementById("refLink").value;
 if(navigator.share){
-try{await navigator.share({title:"Rupay",text:"Join me on Rupay",url:link)}catch(e){}
-}else copyReferral();
+try{
+await navigator.share({title:"Rupay",text:"Join me on Rupay",url:link});
+}catch(e){}
+}else{
+copyReferral();
+}
 }
 
-/* DEMO MARKET CHART */
+/* DEMO MARKET CHART - NOT LIVE DATA */
 const chartLine=document.getElementById("chartLine");
 const chartArea=document.getElementById("chartArea");
 const chartDot=document.getElementById("chartDot");
@@ -623,7 +715,6 @@ chartDot.setAttribute("cy",lastY);
 }
 drawChart();
 
-/* DEMO PRICE MOVEMENT - NOT LIVE MARKET DATA */
 setInterval(()=>{
 const last=chartPoints[chartPoints.length-1];
 let next=last+(Math.random()*24-12);
@@ -645,7 +736,6 @@ const menuButton=event.target.closest(".header-actions");
 if(!menu.contains(event.target)&&!menuButton)closeMenu();
 });
 
-/* KEYBOARD */
 document.addEventListener("keydown",event=>{
 if(event.key==="Escape")closeMenu();
 });
