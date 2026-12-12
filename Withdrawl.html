@@ -4,344 +4,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Royal Jackpot | Premium Rewards</title>
+<title>Premium Withdraw | Secure Wallet</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --gold: #eac477;
-    --gold-light: #ffe5a7;
-    --gold-dark: #9c6c2b;
-    --bg: #090a0f;
-    --card: #151720;
-    --muted: #9b9ba6;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+body{
+    font-family:'DM Sans',sans-serif;
+    background:#080d19;
+    color:#fff;
+    min-height:100vh;
+    padding:25px 15px;
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    color: white;
-    background:
-      radial-gradient(ellipse at 50% -10%, #63421d55, transparent 55%),
-      radial-gradient(circle at 0% 60%, #35220c22, transparent 40%),
-      var(--bg);
-    padding: 24px 15px 40px;
+.container{
+    max-width:480px;
+    margin:auto;
 }
 
-button {
-    font-family: inherit;
-    cursor: pointer;
-    border: none;
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:25px;
 }
 
-.container {
-    width: 100%;
-    max-width: 470px;
-    margin: auto;
+.logo{
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-1px;
 }
 
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 30px;
+.logo span{color:#e6bd68;}
+
+.secure{
+    font-size:11px;
+    color:#54d9a0;
+    background:#102b27;
+    border:1px solid #235b48;
+    padding:8px 12px;
+    border-radius:30px;
 }
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    color: var(--gold);
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 1px;
+.card{
+    background:linear-gradient(145deg,#17243a,#101827);
+    border:1px solid #293b55;
+    border-radius:22px;
+    padding:23px;
+    margin-bottom:17px;
+    box-shadow:0 15px 45px #0005;
 }
 
-.status {
-    border: 1px solid #b58a4644;
-    color: var(--gold);
-    padding: 8px 12px;
-    border-radius: 30px;
-    font-size: 9px;
-    letter-spacing: 1.5px;
+.verified{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
 }
 
-.balance-card {
-    position: relative;
-    overflow: hidden;
-    padding: 25px;
-    margin-bottom: 22px;
-    border: 1px solid #c39b5144;
-    border-radius: 22px;
-    background: linear-gradient(135deg,#24242c,#12141c);
-    box-shadow: 0 18px 50px #0006;
+.verified-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
-.balance-card::after {
-    content: "♛";
-    position: absolute;
-    right: 20px;
-    top: 15px;
-    font-size: 75px;
-    color: #d8b66b0c;
+.check{
+    width:36px;
+    height:36px;
+    background:#143d35;
+    color:#5ae1a7;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    font-size:20px;
 }
 
-.balance-label {
-    color: #a7a5a0;
-    font-size: 12px;
+.verified small{
+    color:#9baac0;
+    display:block;
+    font-size:11px;
+    margin-top:3px;
 }
 
-.balance {
-    margin-top: 12px;
-    font-size: clamp(30px,8vw,39px);
-    font-weight: 900;
-    color: var(--gold-light);
+.status{
+    color:#65e6aa;
+    font-size:12px;
+    font-weight:700;
 }
 
-.balance-footer {
-    color: #777985;
-    font-size: 10px;
-    margin-top: 12px;
+.heading{
+    font-family:'Manrope',sans-serif;
+    font-size:27px;
+    font-weight:800;
+    margin-bottom:8px;
 }
 
-.jackpot {
-    position: relative;
-    text-align: center;
-    padding: 35px 22px;
-    border-radius: 25px;
-    border: 1px solid #d5a95777;
-    background:
-      radial-gradient(circle at 50% 5%, #8a572c66, transparent 55%),
-      linear-gradient(145deg,#282016,#11131b 75%);
-    box-shadow: 0 20px 65px #0009, inset 0 0 35px #c0923610;
-    overflow: hidden;
+.subtitle{
+    color:#9caac0;
+    font-size:13px;
+    line-height:1.7;
 }
 
-.jackpot::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px solid #eac47722;
-    border-radius: 19px;
-    pointer-events: none;
+.timer-box{
+    margin-top:22px;
+    padding:17px;
+    border-radius:15px;
+    background:#0d1727;
+    border:1px solid #30415b;
+    text-align:center;
 }
 
-.crown {
-    font-size: 56px;
-    filter: drop-shadow(0 0 18px #eac47788);
-    animation: float 3s ease-in-out infinite;
+.timer-label{
+    color:#a7b5ca;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
 }
 
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
+.timer{
+    font-family:'Manrope',sans-serif;
+    font-size:34px;
+    font-weight:800;
+    color:#edc875;
+    margin:7px 0;
 }
 
-.subtitle {
-    margin-top: 17px;
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: var(--gold);
-    text-transform: uppercase;
+.timer-note{
+    color:#8798ae;
+    font-size:11px;
 }
 
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 37px;
-    margin: 12px 0;
+.section-title{
+    font-size:17px;
+    font-weight:800;
+    margin-bottom:5px;
 }
 
-.jackpot-amount {
-    font-size: clamp(35px,9vw,46px);
-    font-weight: 900;
-    color: var(--gold-light);
-    margin: 22px 0;
-    text-shadow: 0 0 25px #eac47755;
+.section-sub{
+    color:#91a0b5;
+    font-size:12px;
+    margin-bottom:22px;
 }
 
-.jackpot-desc {
-    color: #b4b0a7;
-    font-size: 12px;
-    line-height: 1.8;
+.field{
+    margin-bottom:17px;
 }
 
-.open-btn, .get-btn, .submit-btn {
-    width: 100%;
-    padding: 17px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 900;
-    color: #20170c;
-    background: linear-gradient(120deg,#ffe5a7,#c18b3e);
-    box-shadow: 0 8px 28px #c18b3e33;
-    transition: .3s;
+label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    color:#c7d1df;
+    margin-bottom:9px;
 }
 
-.open-btn {
-    margin-top: 28px;
+input{
+    width:100%;
+    height:52px;
+    padding:0 15px;
+    border-radius:11px;
+    border:1px solid #34445c;
+    background:#0b1422;
+    color:white;
+    font-family:inherit;
+    font-size:14px;
+    outline:none;
+    transition:.3s;
 }
 
-.open-btn:hover, .get-btn:hover, .submit-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px #d9a34b66;
+input:focus{
+    border-color:#dcb966;
+    box-shadow:0 0 0 3px #dcb96618;
 }
 
-button:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-    transform: none;
+input::placeholder{
+    color:#68788e;
 }
 
-.result, .payment-demo {
-    display: none;
-    margin-top: 23px;
-    padding: 25px 20px;
-    border-radius: 22px;
-    border: 1px solid #c5a35a66;
-    background: linear-gradient(145deg,#1d2028,#11141c);
-    text-align: center;
-    animation: appear .6s ease;
+.amount-wrap{
+    position:relative;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
+.amount-wrap span{
+    position:absolute;
+    top:17px;
+    left:15px;
+    color:#e7c471;
+    font-weight:700;
 }
 
-.winner {
-    font-size: 43px;
+.amount-wrap input{
+    padding-left:55px;
 }
 
-.result h2, .payment-demo h2 {
-    font-family: 'Playfair Display',serif;
-    color: var(--gold-light);
-    margin: 13px 0;
-    font-size: 27px;
+.submit{
+    width:100%;
+    height:55px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(100deg,#bd9345,#f0d38d);
+    color:#172033;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    transition:.25s;
 }
 
-.reward {
-    font-size: 37px;
-    font-weight: 900;
-    color: var(--gold);
-    margin: 20px 0;
+.submit:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px #d8b45b35;
 }
 
-.get-btn {
-    margin-top: 20px;
+.submit:disabled{
+    opacity:.5;
+    cursor:not-allowed;
 }
 
-.payment-demo h2 {
-    font-size: 25px;
+.footer{
+    text-align:center;
+    color:#687991;
+    font-size:11px;
+    padding:18px 0;
+    line-height:1.8;
 }
 
-.qr-frame {
-    width: 230px;
-    height: 230px;
-    margin: 22px auto;
-    padding: 9px;
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 0 30px #eac47722;
+.hidden{display:none!important;}
+
+#verification{
+    text-align:center;
+    padding:45px 20px;
 }
 
-.qr-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.loader{
+    width:60px;
+    height:60px;
+    border:4px solid #293c54;
+    border-top-color:#e7c36e;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:0 auto 22px;
 }
 
-.qr-placeholder {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #555;
-    font-size: 12px;
-    padding: 15px;
+@keyframes spin{
+    to{transform:rotate(360deg);}
 }
 
-.info {
-    background: #ffffff08;
-    border: 1px solid #ffffff12;
-    border-radius: 12px;
-    padding: 15px;
-    margin: 18px 0;
-    text-align: left;
+.result-icon{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#17382f;
+    color:#63e6a9;
+    display:grid;
+    place-items:center;
+    font-size:29px;
+    margin:0 auto 20px;
 }
 
-.info-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 11px;
-    padding: 8px 0;
-    color: #b7b7bd;
+.upload{
+    border:1px dashed #64758e;
+    border-radius:13px;
+    padding:23px 12px;
+    text-align:center;
+    background:#0b1422;
+    cursor:pointer;
 }
 
-.info-row strong {
-    color: var(--gold-light);
+.upload input{
+    display:none;
 }
 
-.demo-note {
-    font-size: 10px;
-    line-height: 1.7;
-    color: #a7a5a0;
-    margin-top: 16px;
+.upload-icon{
+    font-size:27px;
+    margin-bottom:8px;
 }
 
-input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #555;
-    background: #0c0e15;
-    color: white;
-    border-radius: 10px;
-    margin-top: 12px;
-    outline: none;
+.upload p{
+    font-size:12px;
+    color:#a5b4c9;
 }
 
-input:focus {
-    border-color: var(--gold);
+#preview{
+    max-width:100%;
+    max-height:230px;
+    border-radius:10px;
+    margin-top:15px;
 }
 
-.message {
-    display: none;
-    margin-top: 15px;
-    padding: 13px;
-    border-radius: 10px;
-    background: #eac47712;
-    color: var(--gold-light);
-    font-size: 12px;
-    line-height: 1.7;
+.note{
+    margin-top:17px;
+    padding:14px;
+    border-radius:11px;
+    background:#182b38;
+    border:1px solid #34505b;
+    color:#b8d4dc;
+    font-size:12px;
+    line-height:1.7;
 }
 
-.notice {
-    text-align: center;
-    color: #777985;
-    font-size: 10px;
-    line-height: 1.8;
-    margin-top: 25px;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 30px;
-    font-size: 10px;
-    color: #555965;
-    letter-spacing: 1px;
-}
-
-@media(max-width:380px) {
-    h1 { font-size: 30px; }
-    .jackpot { padding: 28px 15px; }
-    .balance-card { padding: 20px; }
+.back{
+    margin-top:20px;
+    background:transparent;
+    color:#d7b86f;
+    border:1px solid #536078;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
 }
 </style>
 </head>
@@ -350,174 +324,307 @@ input:focus {
 
 <div class="container">
 
-    <header class="topbar">
-        <div class="logo">♛ ROYAL JACKPOT</div>
-        <div class="status">EXPERIENCE</div>
-    </header>
-
-    <section class="balance-card">
-        <div class="balance-label">Your Available Balance</div>
-        <div class="balance">NPR 46,000</div>
-        <div class="balance-footer"></div>
-    </section>
-
-    <main class="jackpot">
-
-        <div class="crown">👑</div>
-
-        <div class="subtitle">Exclusive Rewards</div>
-
-        <h1>Royal Jackpot</h1>
-
-        <div class="jackpot-amount">NPR 75,000</div>
-
-        <p class="jackpot-desc">
-            Experience the excitement of the Royal Jackpot.
-            Open the jackpot to reveal a simulated reward.
-        </p>
-
-        <button class="open-btn" id="openBtn" onclick="openJackpot()">
-            ✦ OPEN JACKPOT
-        </button>
-
-    </main>
-
-    <section class="result" id="result">
-
-        <div class="winner">🏆</div>
-
-        <h2>Congratulations!</h2>
-
-        <p class="jackpot-desc">
-            You revealed the simulated jackpot reward.
-        </p>
-
-        <div class="reward">NPR 75,000</div>
-
-        <button class="get-btn" onclick="showReward()">
-            VIEW REWARD DETAILS
-        </button>
-
-    </section>
-
-    <section class="payment-demo" id="paymentDemo">
-
-        <h2>Reward Information</h2>
-
-        <p class="jackpot-desc">
-            Simulated reward value: NPR 75,000
-        </p>
-
-        <div class="qr-frame">
-            <!-- REPLACE THE URL BELOW WITH YOUR BANK IMAGE URL -->
-            <img
-                id="bankQR"
-                src="https://raw.githubusercontent.com/Rupayy/Rupay/refs/heads/main/Screenshot_20260505_125434_MBL%20M-Smart.jpg"
-                alt="Bank QR Code"
-                onerror="this.style.display='none';document.getElementById('qrPlaceholder').style.display='flex';"
-            >
-
-            <div class="qr-placeholder" id="qrPlaceholder" style="display:none">
-                Add your bank QR image URL here.
-            </div>
-        </div>
-
-        <div class="info">
-            <div class="info-row">
-                <span>Reward value</span>
-                <strong>NPR 75,000</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Transaction status</span>
-                <strong>done</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Payment required</span>
-                <strong>None</strong>
-            </div>
-        </div>
-
-        <p class="demo-note">
-          
-        </p>
-
-        <input
-            type="text"
-            id="accountNumber"
-            placeholder="Your Account number"
-        >
-
-        <button class="submit-btn" onclick="submitDemo()">
-            SUBMIT
-        </button>
-
-        <div class="message" id="message">
-            
-        </div>
-
-    </section>
-
-    <div class="notice">
-        
+    <div class="header">
+        <div class="logo">PREMIUM<span>WALLET.</span></div>
+        <div class="secure">● SECURE PORTAL</div>
     </div>
 
-    <footer class="footer">
-        © 2026 ROYAL JACKPOT · ALL RIGHTS RESERVED
-    </footer>
+    <!-- MAIN PAGE -->
+
+    <div id="mainPage">
+
+        <div class="card">
+
+            <div class="verified">
+                <div class="verified-left">
+                    <div class="check">✓</div>
+                    <div>
+                        <strong>Verification Portal</strong>
+                        <small>Demo interface · Not a bank verification</small>
+                    </div>
+                </div>
+                <div class="status">● READY</div>
+            </div>
+
+            <h1 class="heading">Withdraw Your Funds</h1>
+
+            <p class="subtitle">
+                Submit your withdrawal request using your correct
+                banking details. Your request will be shown as pending
+                until independently reviewed.
+            </p>
+
+            <div class="timer-box">
+                <div class="timer-label">Remaining Session Time</div>
+                <div class="timer" id="timer">02:00:00</div>
+                <div class="timer-note">Session countdown · Demo only</div>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="section-title">Bank Account Details</div>
+            <div class="section-sub">
+                Enter your information carefully.
+            </div>
+
+            <form id="withdrawForm">
+
+                <div class="field">
+                    <label>YOUR FULL NAME</label>
+                    <input type="text" id="fullname"
+                    placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                    <label>BANK ACCOUNT NUMBER</label>
+                    <input type="text" id="account"
+                    placeholder="Enter account number"
+                    inputmode="numeric" required>
+                </div>
+
+                <div class="field">
+                    <label>CONTACT NUMBER</label>
+                    <input type="tel" id="phone"
+                    placeholder="98XXXXXXXX"
+                    pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="field">
+                    <label>WITHDRAWAL AMOUNT</label>
+                    <div class="amount-wrap">
+                        <span>NPR</span>
+                        <input type="number" id="amount"
+                        placeholder="Enter amount"
+                        min="1" step="1" required>
+                    </div>
+                </div>
+
+                <button class="submit" type="submit">
+                    Submit Withdrawal Request →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <!-- VERIFYING PAGE -->
+
+    <div class="card hidden" id="verification">
+
+        <div class="loader"></div>
+
+        <h2>Processing Request</h2>
+
+        <p class="subtitle" style="margin-top:12px">
+            Please wait while your withdrawal request
+            is being prepared...
+        </p>
+
+    </div>
+
+    <!-- RESULT PAGE -->
+
+    <div class="card hidden" id="result">
+
+        <div class="result-icon">✓</div>
+
+        <h2 style="text-align:center;margin-bottom:10px">
+            Request Submitted
+        </h2>
+
+        <p class="subtitle" style="text-align:center">
+            Your withdrawal request has been created.
+            It has not yet been approved or paid.
+        </p>
+
+        <div style="margin-top:25px;padding:17px;background:#0b1422;border-radius:13px">
+
+            <div style="display:flex;justify-content:space-between;margin-bottom:15px">
+                <span class="subtitle">Account Holder</span>
+                <strong id="rname">-</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-bottom:15px">
+                <span class="subtitle">Withdrawal</span>
+                <strong id="ramount">-</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between">
+                <span class="subtitle">Status</span>
+                <span style="color:#edc875;font-weight:700">
+                    PENDING REVIEW
+                </span>
+            </div>
+
+        </div>
+
+        <div style="margin-top:25px">
+            <h3 style="font-size:15px;margin-bottom:8px">
+                Transaction Proof (Optional)
+            </h3>
+
+            <p class="subtitle" style="margin-bottom:15px">
+                Upload a screenshot of a relevant transaction
+                if requested by your verified support team.
+            </p>
+
+            <label class="upload">
+                <input type="file" id="proof"
+                accept="image/*">
+
+                <div class="upload-icon">📁</div>
+
+                <p id="uploadText">
+                    Tap to upload screenshot<br>
+                    JPG, PNG supported
+                </p>
+
+                <img id="preview" class="hidden">
+            </label>
+
+            <div class="note">
+                <strong>Security Notice</strong><br>
+                Never pay an unexplained advance fee to unlock
+                a withdrawal. Any legitimate service charge must
+                be disclosed before the transaction and verified
+                independently.
+            </div>
+
+        </div>
+
+        <button class="back" onclick="location.reload()">
+            Back to Home
+        </button>
+
+    </div>
+
+    <div class="footer">
+        PREMIUM WALLET © 2026<br>
+        Secure Withdrawal Request Interface
+    </div>
 
 </div>
 
 <script>
 
-function openJackpot() {
+// TWO-HOUR COUNTDOWN
 
-    const btn = document.getElementById("openBtn");
+let remaining = 2 * 60 * 60;
 
-    btn.disabled = true;
-    btn.innerHTML = "✦ REVEALING JACKPOT...";
+function updateTimer(){
 
-    setTimeout(() => {
+    let hours = Math.floor(remaining / 3600);
+    let minutes = Math.floor((remaining % 3600) / 60);
+    let seconds = remaining % 60;
 
-        document.getElementById("result").style.display = "block";
+    document.getElementById("timer").textContent =
+        String(hours).padStart(2,"0") + ":" +
+        String(minutes).padStart(2,"0") + ":" +
+        String(seconds).padStart(2,"0");
 
-        btn.innerHTML = "✓ JACKPOT OPENED";
-
-        document.getElementById("result").scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-
-    }, 1500);
-
-}
-
-function showReward() {
-
-    const payment = document.getElementById("paymentDemo");
-
-    payment.style.display = "block";
-
-    payment.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+    if(remaining > 0){
+        remaining--;
+    }
+    else{
+        clearInterval(countdown);
+        document.getElementById("timer").textContent =
+            "00:00:00";
+    }
 
 }
 
-function submitDemo() {
+updateTimer();
 
-    const message = document.getElementById("message");
+let countdown = setInterval(updateTimer,1000);
 
-    message.style.display = "block";
 
-    message.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+// FORM SUBMISSION
 
-}
+document.getElementById("withdrawForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const name =
+        document.getElementById("fullname").value.trim();
+
+    const account =
+        document.getElementById("account").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const amount =
+        Number(document.getElementById("amount").value);
+
+    if(!name || !account || !phone ||
+       !Number.isFinite(amount) || amount <= 0){
+
+        alert("Please enter valid information.");
+        return;
+    }
+
+    document.getElementById("mainPage")
+    .classList.add("hidden");
+
+    document.getElementById("verification")
+    .classList.remove("hidden");
+
+    setTimeout(function(){
+
+        document.getElementById("verification")
+        .classList.add("hidden");
+
+        document.getElementById("result")
+        .classList.remove("hidden");
+
+        document.getElementById("rname")
+        .textContent = name;
+
+        document.getElementById("ramount")
+        .textContent = "NPR " + amount.toLocaleString("en-IN");
+
+    },2500);
+
+});
+
+
+// SCREENSHOT PREVIEW
+
+document.getElementById("proof")
+.addEventListener("change",function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")){
+        alert("Please select an image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        const preview = document.getElementById("preview");
+
+        preview.src = e.target.result;
+
+        preview.classList.remove("hidden");
+
+        document.getElementById("uploadText")
+        .textContent = file.name;
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
 
 </script>
 
